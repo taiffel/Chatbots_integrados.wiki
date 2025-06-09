@@ -364,6 +364,8 @@ Esta solução permitirá que estabelecimentos de delivery otimizem seus process
 - [Melhores práticas para chatbots de atendimento](https://www.example.com)
 - [Guia de User Stories](https://agilemodeling.com/artifacts/userstory.htm)
 
+- Diagramas
+
 ![Diagra-caso-de-uso](https://github.com/user-attachments/assets/8b97253a-f2da-4ca0-8b8b-60d728b6fb96)
 ![CHAT-FINAL](https://github.com/user-attachments/assets/f9fa88c2-df40-4a9d-93dd-d88cc0d4d779)
 
