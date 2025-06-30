@@ -508,6 +508,6 @@ classDiagram
     Produto "1" -- "*" ItemPedido : inclui
     Pedido "1" -- "1" Pagamento : tem
 
-![image](https://github.com/user-attachments/assets/ec9c33f4-b6fd-4692-84fd-7d14bc615866)
+
  
 
