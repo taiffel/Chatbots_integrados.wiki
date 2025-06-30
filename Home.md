@@ -369,3 +369,145 @@ Esta solução permitirá que estabelecimentos de delivery otimizem seus process
 ![Diagra-caso-de-uso](https://github.com/user-attachments/assets/8b97253a-f2da-4ca0-8b8b-60d728b6fb96)
 ![CHAT-FINAL](https://github.com/user-attachments/assets/f9fa88c2-df40-4a9d-93dd-d88cc0d4d779)
 
+- Continuação Projeto Chatbot
+
+# Documentação do Diagrama de Classes - Chatbot de Pizzaria Delivery
+
+## Introdução
+Este documento apresenta o modelo inicial de um diagrama de classes para um chatbot de pizzaria delivery. O objetivo é ilustrar as principais entidades e seus relacionamentos dentro do sistema, servindo como base para o desenvolvimento de um sistema de pedidos de pizza online.
+
+## Classes Modeladas
+
+### Cliente
+Representa o usuário que interage com o chatbot para realizar pedidos.
+- **Atributos:**
+    - `nome` (String): Nome completo do cliente.
+    - `endereco` (String): Endereço de entrega do cliente.
+    - `telefone` (String): Número de telefone para contato.
+    - `email` (String): Endereço de e-mail do cliente.
+
+### Pedido
+Representa um pedido de pizza feito por um cliente.
+- **Atributos:**
+    - `idPedido` (int): Identificador único do pedido.
+    - `dataHora` (Date): Data e hora em que o pedido foi realizado.
+    - `status` (String): Status atual do pedido (ex: 'pendente', 'em preparo', 'a caminho', 'entregue', 'cancelado').
+    - `valorTotal` (float): Valor total do pedido.
+
+### Produto
+Representa um item disponível para venda na pizzaria (ex: pizzas, bebidas, adicionais).
+- **Atributos:**
+    - `idProduto` (int): Identificador único do produto.
+    - `nome` (String): Nome do produto.
+    - `descricao` (String): Descrição detalhada do produto.
+    - `preco` (float): Preço unitário do produto.
+    - `tipo` (String): Categoria do produto (ex: 'pizza', 'bebida', 'adicional').
+
+### ItemPedido
+Representa um item específico dentro de um pedido, detalhando a quantidade de um produto.
+- **Atributos:**
+    - `quantidade` (int): Quantidade do produto neste item do pedido.
+    - `subtotal` (float): Subtotal calculado para este item (quantidade * preço do produto).
+
+### Pagamento
+Representa o registro de um pagamento associado a um pedido.
+- **Atributos:**
+    - `idPagamento` (int): Identificador único do pagamento.
+    - `metodoPagamento` (String): Método de pagamento utilizado (ex: 'cartão de crédito', 'dinheiro', 'PIX').
+    - `valor` (float): Valor pago.
+    - `status` (String): Status do pagamento (ex: 'aprovado', 'pendente', 'recusado').
+
+## Associações Binárias e Multiplicidades
+
+- **Cliente (1) -- (\*) Pedido:** Um cliente pode fazer muitos pedidos, mas cada pedido é feito por um único cliente.
+- **Pedido (1) -- (\*) ItemPedido:** Um pedido pode conter muitos itens de pedido, mas cada item de pedido pertence a um único pedido.
+- **Produto (1) -- (\*) ItemPedido:** Um produto pode estar presente em muitos itens de pedido, mas cada item de pedido se refere a um único produto.
+- **Pedido (1) -- (1) Pagamento:** Cada pedido tem exatamente um pagamento associado, e cada pagamento está associado a um único pedido.
+
+## Diagrama de Classes (Mermaid)
+```mermaid
+classDiagram
+    class Cliente {
+        +String nome
+        +String endereco
+        +String telefone
+        +String email
+    }
+
+    class Pedido {
+        +int idPedido
+        +Date dataHora
+        +String status
+        +float valorTotal
+    }
+
+    class Produto {
+        +int idProduto
+        +String nome
+        +String descricao
+        +float preco
+        +String tipo
+    }
+
+    class ItemPedido {
+        +int quantidade
+        +float subtotal
+    }
+
+    class Pagamento {
+        +int idPagamento
+        +String metodoPagamento
+        +float valor
+        +String status
+    }
+
+    Cliente "1" -- "*" Pedido : faz
+    Pedido "1" -- "*" ItemPedido : contem
+    Produto "1" -- "*" ItemPedido : inclui
+    Pedido "1" -- "1" Pagamento : tem
+```
+- Diagrama 
+
+classDiagram
+    class Cliente {
+        +String nome
+        +String endereco
+        +String telefone
+        +String email
+    }
+
+    class Pedido {
+        +int idPedido
+        +Date dataHora
+        +String status
+        +float valorTotal
+    }
+
+    class Produto {
+        +int idProduto
+        +String nome
+        +String descricao
+        +float preco
+        +String tipo
+    }
+
+    class ItemPedido {
+        +int quantidade
+        +float subtotal
+    }
+
+    class Pagamento {
+        +int idPagamento
+        +String metodoPagamento
+        +float valor
+        +String status
+    }
+
+    Cliente "1" -- "*" Pedido : faz
+    Pedido "1" -- "*" ItemPedido : contem
+    Produto "1" -- "*" ItemPedido : inclui
+    Pedido "1" -- "1" Pagamento : tem
+
+![image](https://github.com/user-attachments/assets/ec9c33f4-b6fd-4692-84fd-7d14bc615866)
+ 
+
