@@ -374,7 +374,7 @@ Esta solução permitirá que estabelecimentos de delivery otimizem seus process
 # Documentação do Diagrama de Classes - Chatbot de Pizzaria Delivery
 
 ## Introdução
-Este documento apresenta o modelo inicial de um diagrama de classes para um chatbot de pizzaria delivery. O objetivo é ilustrar as principais entidades e seus relacionamentos dentro do sistema, servindo como base para o desenvolvimento de um sistema de pedidos de pizza online.
+Este documento apresenta o modelo atualizado de um diagrama de classes para um chatbot de pizzaria delivery, incorporando o feedback do professor. O objetivo é ilustrar as principais entidades e seus relacionamentos dentro do sistema, servindo como base para o desenvolvimento de um sistema de pedidos de pizza online.
 
 ## Classes Modeladas
 
@@ -385,6 +385,8 @@ Representa o usuário que interage com o chatbot para realizar pedidos.
     - `endereco` (String): Endereço de entrega do cliente.
     - `telefone` (String): Número de telefone para contato.
     - `email` (String): Endereço de e-mail do cliente.
+- **Métodos:**
+    - `atualizarDados(String nome, String endereco, String telefone, String email)`: Atualiza as informações cadastrais do cliente.
 
 ### Pedido
 Representa um pedido de pizza feito por um cliente.
@@ -392,7 +394,15 @@ Representa um pedido de pizza feito por um cliente.
     - `idPedido` (int): Identificador único do pedido.
     - `dataHora` (Date): Data e hora em que o pedido foi realizado.
     - `status` (String): Status atual do pedido (ex: 'pendente', 'em preparo', 'a caminho', 'entregue', 'cancelado').
-    - `valorTotal` (float): Valor total do pedido.
+    - `valorTotal` (float): Valor total do pedido, incluindo descontos.
+    - `desconto` (float): Valor ou percentual de desconto aplicado ao pedido.
+- **Métodos:**
+    - `adicionarItem(Produto produto, int quantidade)`: Adiciona um produto ao pedido com a quantidade especificada.
+    - `removerItem(ItemPedido item)`: Remove um item específico do pedido.
+    - `calcularValorTotal()`: Calcula o valor total do pedido, considerando todos os itens e descontos.
+    - `aplicarDesconto(float percentual)`: Aplica um percentual de desconto ao valor total do pedido.
+    - `confirmarPedido()`: Altera o status do pedido para confirmado.
+    - `cancelarPedido()`: Altera o status do pedido para cancelado.
 
 ### Produto
 Representa um item disponível para venda na pizzaria (ex: pizzas, bebidas, adicionais).
@@ -402,12 +412,17 @@ Representa um item disponível para venda na pizzaria (ex: pizzas, bebidas, adic
     - `descricao` (String): Descrição detalhada do produto.
     - `preco` (float): Preço unitário do produto.
     - `tipo` (String): Categoria do produto (ex: 'pizza', 'bebida', 'adicional').
+- **Métodos:**
+    - `atualizarPreco(float novoPreco)`: Atualiza o preço do produto.
 
 ### ItemPedido
 Representa um item específico dentro de um pedido, detalhando a quantidade de um produto.
 - **Atributos:**
     - `quantidade` (int): Quantidade do produto neste item do pedido.
     - `subtotal` (float): Subtotal calculado para este item (quantidade * preço do produto).
+- **Métodos:**
+    - `atualizarQuantidade(int novaQuantidade)`: Atualiza a quantidade do item no pedido.
+    - `calcularSubtotal()`: Calcula o subtotal para este item.
 
 ### Pagamento
 Representa o registro de um pagamento associado a um pedido.
@@ -416,6 +431,11 @@ Representa o registro de um pagamento associado a um pedido.
     - `metodoPagamento` (String): Método de pagamento utilizado (ex: 'cartão de crédito', 'dinheiro', 'PIX').
     - `valor` (float): Valor pago.
     - `status` (String): Status do pagamento (ex: 'aprovado', 'pendente', 'recusado').
+    - `detalhesTransacao` (String): Informações adicionais sobre a transação (ex: código de autorização, bandeira do cartão).
+- **Métodos:**
+    - `processarPagamento()`: Inicia o processamento do pagamento.
+    - `verificarStatus()`: Verifica o status atual do pagamento.
+    - `estornarPagamento()`: Realiza o estorno do pagamento.
 
 ## Associações Binárias e Multiplicidades
 
@@ -432,6 +452,7 @@ classDiagram
         +String endereco
         +String telefone
         +String email
+        +void atualizarDados(String nome, String endereco, String telefone, String email)
     }
 
     class Pedido {
@@ -439,6 +460,13 @@ classDiagram
         +Date dataHora
         +String status
         +float valorTotal
+        +float desconto
+        +void adicionarItem(Produto produto, int quantidade)
+        +void removerItem(ItemPedido item)
+        +float calcularValorTotal()
+        +void aplicarDesconto(float percentual)
+        +void confirmarPedido()
+        +void cancelarPedido()
     }
 
     class Produto {
@@ -447,11 +475,14 @@ classDiagram
         +String descricao
         +float preco
         +String tipo
+        +void atualizarPreco(float novoPreco)
     }
 
     class ItemPedido {
         +int quantidade
         +float subtotal
+        +void atualizarQuantidade(int novaQuantidade)
+        +float calcularSubtotal()
     }
 
     class Pagamento {
@@ -459,6 +490,10 @@ classDiagram
         +String metodoPagamento
         +float valor
         +String status
+        +String detalhesTransacao
+        +void processarPagamento()
+        +void verificarStatus()
+        +void estornarPagamento()
     }
 
     Cliente "1" -- "*" Pedido : faz
@@ -466,7 +501,9 @@ classDiagram
     Produto "1" -- "*" ItemPedido : inclui
     Pedido "1" -- "1" Pagamento : tem
 ```
-- Diagrama 
+
+## Próximos Passos
+Este modelo pode ser refinado com a adição de mais atributos, métodos, e a inclusão de outras associações (ternárias, generalizações, etc.) conforme a complexidade do sistema aumenta. Recomenda-se a utilização de ferramentas UML como Astah ou Drawio para aprimorar e validar o diagrama.
 
 classDiagram
     class Cliente {
@@ -474,6 +511,7 @@ classDiagram
         +String endereco
         +String telefone
         +String email
+        +void atualizarDados(String nome, String endereco, String telefone, String email)
     }
 
     class Pedido {
@@ -481,6 +519,13 @@ classDiagram
         +Date dataHora
         +String status
         +float valorTotal
+        +float desconto
+        +void adicionarItem(Produto produto, int quantidade)
+        +void removerItem(ItemPedido item)
+        +float calcularValorTotal()
+        +void aplicarDesconto(float percentual)
+        +void confirmarPedido()
+        +void cancelarPedido()
     }
 
     class Produto {
@@ -489,11 +534,14 @@ classDiagram
         +String descricao
         +float preco
         +String tipo
+        +void atualizarPreco(float novoPreco)
     }
 
     class ItemPedido {
         +int quantidade
         +float subtotal
+        +void atualizarQuantidade(int novaQuantidade)
+        +float calcularSubtotal()
     }
 
     class Pagamento {
@@ -501,13 +549,13 @@ classDiagram
         +String metodoPagamento
         +float valor
         +String status
+        +String detalhesTransacao
+        +void processarPagamento()
+        +void verificarStatus()
+        +void estornarPagamento()
     }
 
     Cliente "1" -- "*" Pedido : faz
     Pedido "1" -- "*" ItemPedido : contem
     Produto "1" -- "*" ItemPedido : inclui
     Pedido "1" -- "1" Pagamento : tem
-
-
- 
-
